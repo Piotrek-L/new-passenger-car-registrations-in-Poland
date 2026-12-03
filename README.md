@@ -1,35 +1,35 @@
-# Rejestracje nowych samochodów osobowych w Polsce w 2026 roku
+# New passenger car registrations in Poland in 2026
 
-**Piotr Lipiński** · Styczeń–październik 2026 na tle tego samego okresu 2025 · Pełne lata 2021–2025
+**Piotr Lipiński** · January–October 2026 compared with the same months of 2025 · Full years 2021–2025
 
-**[Otwórz polski notebook](rejestracje_PL.ipynb)** · [Notebook w języku angielskim](registrations_EN.ipynb) · [English README](README.en.md)
+**[Open the English notebook](registrations_EN.ipynb)** · [Polish notebook](rejestracje_PL.ipynb) · [Polish README](README.md)
 
-W Polsce zarejestrowano **526 415** nowych samochodów osobowych od stycznia do października 2026 r., o **45 779 aut (+9,5%)** więcej niż rok wcześniej. Które miesiące, marki i grupy klientów odpowiadały za ten wzrost? Analiza zaczyna się od rynku krajowego i kończy dwoma przykładami wykorzystania tych danych przez dealera.
+Poland registered **526,415** new passenger cars from January to October 2026, an increase of **45,779 cars (+9.5%)** year on year. Which months, makes and customer groups drove that increase? The analysis starts with the national market and closes with two examples of how dealers can use the figures.
 
-![Liczba rejestracji w poszczególnych miesiącach 2025 i 2026 roku oraz zmiana w sztukach rok do roku](wykresy/rejestracje_miesieczne.png)
+![Monthly Polish passenger car registrations for 2025 and 2026 and year-on-year changes in units](wykresy/monthly_registrations.png)
 
-## Co pokazują dane
+## Findings
 
-- **Marki chińskie.** Udział 17 analizowanych marek wzrósł z **7,10% do 13,60%**. Ich dodatkowe 37 498 rejestracji stanowiło **81,9% przyrostu całego rynku**.
-- **Klienci.** Na REGON zarejestrowano **349 118 aut**. Klienci indywidualni wnieśli większy przyrost rok do roku, o **25 300** wobec **20 479** na REGON.
-- **Portfolio PGD.** W krajowych rejestracjach 22 marek z oferty grupy sześć marek chińskich zyskało **27 550 aut**, a pozostałe 16 łącznie straciło **3 141**.
+- **Chinese makes.** The 17 tracked makes grew from **7.10% to 13.60%** of the market. Their 37,498 additional registrations represented **81.9% of national growth**.
+- **Customers.** REGON entities registered **349,118 cars**. Private individuals contributed the larger year-on-year gain, adding **25,300** registrations compared with **20,479** for REGON entities.
+- **PGD portfolio.** Across the 22 makes in the case study, six Chinese makes gained **27,550** Polish registrations, while the other 16 lost **3,141** combined.
 
-## Materiały w repozytorium
+## Project files
 
-| Materiał | Zawartość |
+| Material | Contents |
 |---|---|
-| [Polski notebook](rejestracje_PL.ipynb) | Pełny ranking 50 marek, tabela pięcioletnia, analiza miesięczna, marki chińskie, grupy klientów oraz przykłady PGD i PIA. Każda tabela i każdy wykres mają zapisane wyniki. |
-| [Arkusze PZPM](dane/) | Pięć raportów grudniowych za lata 2021–2025 i dziesięć raportów miesięcznych za 2026 r. Źródłem są pierwsze rejestracje według Centralnej Ewidencji Pojazdów. |
-| [Analiza PGD](raporty/Analiza_PGD_Piotr_Lipinski.pdf) · [Analiza PIA](raporty/Analiza_PIA.pdf) | Oryginalne raporty w PDF. Analiza PGD obejmuje I–X, a PIA obejmuje I–IX. W notebookach oba przypadki są przeliczone za I–X. Sprzedaż i marża konkretnych salonów wymagają ich danych wewnętrznych. |
-| [Odczyt arkuszy](src/pzpm.py) · [Formatowanie wykresów i tabel](src/presentation.py) | Obie wersje językowe czytają te same dane. Kod obliczeń i komentarze do wyników można edytować w wybranym notebooku. |
+| [English notebook](registrations_EN.ipynb) | The full top-50 make ranking, a five-year table, monthly trends, Chinese makes, customer groups and the PGD and PIA cases. Every table and figure has saved output. |
+| [PZPM workbooks](dane/) | Five December releases for 2021–2025 and ten monthly releases for 2026. The figures are first registrations from Poland’s Central Register of Vehicles (CEP), as reported by PZPM. |
+| [PGD report](raporty/Analiza_PGD_Piotr_Lipinski.pdf) · [PIA report](raporty/Analiza_PIA.pdf) | Original reports in Polish. PGD covers January–October and PIA covers January–September. The notebooks use January–October for both. Dealership-level sales and margins require internal records. |
+| [Excel reader](src/pzpm.py) · [Table and chart formatting](src/presentation.py) | Both editions read the same data. The analytical calculations and interpretations can be edited in either notebook. |
 
-## Uruchomienie
+## Running locally
 
-Na GitHubie notebook można przeczytać z zapisanymi wynikami. Do ponownego wykonania otwórz terminal w rozpakowanym folderze z tym README i użyj środowiska Python 3.12.
+GitHub displays the notebook with its saved outputs. To recalculate the analysis, open a terminal in the extracted folder containing this README, using a Python 3.12 environment.
 
 ```bash
 python -m pip install -r requirements.txt
-python -m jupyterlab rejestracje_PL.ipynb
+python -m jupyterlab registrations_EN.ipynb
 ```
 
-W JupyterLab uruchom ponownie jądro i wykonaj wszystkie komórki od początku. Rozdział 2 zapisuje polski wykres miesięczny wyświetlany powyżej.
+In JupyterLab, restart the kernel and run all cells. Section 2 saves the English monthly chart displayed above.
