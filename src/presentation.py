@@ -15,7 +15,7 @@ FALL = "sienna"
 BLUE = "steelblue"
 INK = "darkslategray"
 MAKE_NAMES = {
-    "SKODA": "Škoda", "TOYOTA": "Toyota", "KIA": "Kia", "VOLKSWAGEN": "Volkswagen",
+    "SKODA": "Skoda", "TOYOTA": "Toyota", "KIA": "Kia", "VOLKSWAGEN": "Volkswagen",
     "FORD": "Ford", "HYUNDAI": "Hyundai", "CITROEN": "Citroën", "AUDI": "Audi",
     "MERCEDES-BENZ": "Mercedes-Benz", "PORSCHE": "Porsche", "RENAULT": "Renault",
     "VOLVO": "Volvo", "DACIA": "Dacia", "MAZDA": "Mazda", "LEXUS": "Lexus",
@@ -60,7 +60,7 @@ class ReportStyle:
                        "PZPM / CEP   ·   Poland   ·   January–October 2025 and 2026")
 
     def name(self, key):
-        pretty = MAKE_NAMES.get(key, str(key).replace("Skoda ", "Škoda "))
+        pretty = MAKE_NAMES.get(key, str(key))
         if not self.polish and pretty == "Mercedes-Benz Klasa GLC":
             return "Mercedes-Benz GLC"
         return pretty
