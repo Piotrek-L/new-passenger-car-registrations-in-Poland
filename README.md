@@ -17,31 +17,34 @@ Od stycznia do listopada 2026 r. w Polsce zarejestrowano 582 370 nowych samochod
 
 ## Materiały w repozytorium
 
-| Materiał | Zawartość |
-|---|---|
-| [Polski notebook](rejestracje_PL.ipynb) | Ranking 50 marek, tabela pięcioletnia, analiza miesięczna, marki chińskie, grupy klientów oraz przykłady PGD i PIA. Każda tabela i każdy wykres mają zapisane wyniki. |
-| [Arkusze PZPM](data/) | Pięć raportów grudniowych za lata 2021–2025 i jedenaście raportów miesięcznych za 2026 r. Źródłem są zestawienia pierwszych rejestracji opracowane przez PZPM na podstawie Centralnej Ewidencji Pojazdów (CEP). |
-| [Analiza PGD](reports/Analiza_PGD_2026_11.pdf) · [Analiza PIA](reports/Analiza_PIA_2026_11.pdf) | Raporty za styczeń–listopad 2026 r. pokazują krajowe rejestracje marek z oferty obu grup dealerskich. Ocena sprzedaży i marży poszczególnych salonów wymaga ich danych wewnętrznych. |
-| [Archiwum raportów](reports/archive/) | Oryginalny raport PGD obejmuje styczeń–październik 2026 r., a raport PIA styczeń–wrzesień 2026 r. |
-| [Generator raportów PDF](raporty_PIA_PGD.py) · [Szablony](data/report_templates/) | Generator zachowuje oryginalną pierwszą stronę każdego raportu z analizą lat 2021–2025. Kolejne strony tworzy na podstawie najnowszego arkusza PZPM. |
-| [Odczyt arkuszy](src/pzpm.py) · [Formatowanie wykresów i tabel](src/presentation.py) | Obie wersje językowe czytają te same dane. Kod obliczeń i komentarze do wyników można edytować w wybranym notebooku. |
+| Materiał                                                                                      | Zawartość                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Polski notebook](rejestracje_PL.ipynb)                                                         | Ranking 50 marek, tabela pięcioletnia, analiza miesięczna, marki chińskie, grupy klientów oraz przykłady PGD i PIA. Każda tabela i każdy wykres mają zapisane wyniki.                                               |
+| [Arkusze PZPM](data/)                                                                           | Pięć raportów grudniowych za lata 2021–2025 i jedenaście raportów miesięcznych za 2026 r. Źródłem są zestawienia pierwszych rejestracji opracowane przez PZPM na podstawie Centralnej Ewidencji Pojazdów (CEP). |
+| [Analiza PGD](reports/Analiza_PGD_2026_11.pdf) · [Analiza PIA](reports/Analiza_PIA_2026_11.pdf) | Raporty za styczeń–listopad 2026 r. pokazują krajowe rejestracje marek z oferty obu grup dealerskich. Ocena sprzedaży i marży poszczególnych salonów wymaga ich danych wewnętrznych.                                |
+| [Archiwum raportów](reports/archive/)                                                          | Oryginalny raport PGD obejmuje styczeń–październik 2026 r., a raport PIA styczeń–wrzesień 2026 r.                                                                                                                     |
+| [Generator raportów PDF](raporty_PIA_PGD.py) · [Szablony](data/report_templates/)              | Generator zachowuje oryginalną pierwszą stronę każdego raportu z analizą lat 2021–2025. Kolejne strony tworzy na podstawie najnowszego arkusza PZPM.                                                                  |
+| [Odczyt arkuszy](src/pzpm.py) · [Formatowanie wykresów i tabel](src/presentation.py)           | Obie wersje językowe czytają te same dane. Kod obliczeń i komentarze do wyników można edytować w wybranym notebooku.                                                                                                  |
 
 ## Uruchomienie
 
-Na GitHubie notebook można przeczytać z zapisanymi wynikami. Do ponownego wykonania otwórz terminal w rozpakowanym folderze z tym README i użyj środowiska Python 3.12.
+W głównym folderze repozytorium otwórz terminal i wykonaj poniższe polecenia w środowisku Python 3.12:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab rejestracje_PL.ipynb
 ```
 
-W JupyterLab uruchom ponownie jądro i wykonaj wszystkie komórki od początku. Rozdział 2 zapisuje polski wykres miesięczny wyświetlany powyżej.
+W JupyterLab wybierz `Run → Run All Cells`, aby przeliczyć całą analizę.
 
-Aby wygenerować oba raporty PDF, zainstaluj PyMuPDF i uruchom skrypt w głównym folderze repozytorium.
+### Generowanie raportów PDF
+
+Po zainstalowaniu zależności projektu wykonaj:
 
 ```bash
 python -m pip install pymupdf
 python raporty_PIA_PGD.py
 ```
 
-Po dodaniu kolejnego arkusza PZPM do `data/` uruchom skrypt ponownie. Raporty z rokiem i miesiącem w nazwach pojawią się w `reports/`.
+Aby przygotować raporty za kolejny miesiąc, dodaj nowy arkusz PZPM do `data/` i ponownie uruchom `python raporty_PIA_PGD.py`. Oba
+PDF-y znajdziesz w `reports/`.

@@ -17,31 +17,35 @@ Poland registered **582,370** new passenger cars from January to November 2026, 
 
 ## Project files
 
-| Material | Contents |
-|---|---|
-| [English notebook](registrations_EN.ipynb) | The full top-50 make ranking, a five-year table, monthly trends, Chinese makes, customer groups and the PGD and PIA cases. Every table and figure has saved output. |
-| [PZPM workbooks](data/) | Five December releases for 2021–2025 and eleven monthly releases for 2026. The figures are first registrations from Poland’s Central Register of Vehicles (CEP), as reported by PZPM. |
+| Material                                                                                     | Contents                                                                                                                                                                                         |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [English notebook](registrations_EN.ipynb)                                                    | The full top-50 make ranking, a five-year table, monthly trends, Chinese makes, customer groups and the PGD and PIA cases. Every table and figure has saved output.                              |
+| [PZPM workbooks](data/)                                                                       | Five December releases for 2021–2025 and eleven monthly releases for 2026. The figures are first registrations from Poland’s Central Register of Vehicles (CEP), as reported by PZPM.          |
 | [PGD report](reports/Analiza_PGD_2026_11.pdf) · [PIA report](reports/Analiza_PIA_2026_11.pdf) | Both reports are in Polish and cover nationwide registrations for makes offered by the two dealer groups in January–November 2026. Dealership-level sales and margins require internal records. |
-| [Report archive](reports/archive/) | The original PGD report covers January–October 2026. The original PIA report covers January–September 2026. |
-| [PDF report generator](raporty_PIA_PGD.py) · [Templates](data/report_templates/) | The generator keeps each report’s original opening page covering 2021–2025 and builds the remaining pages from the latest PZPM workbook. |
-| [Excel reader](src/pzpm.py) · [Table and chart formatting](src/presentation.py) | Both editions read the same data. The analytical calculations and interpretations can be edited in either notebook. |
+| [Report archive](reports/archive/)                                                            | The original PGD report covers January–October 2026. The original PIA report covers January–September 2026.                                                                                    |
+| [PDF report generator](raporty_PIA_PGD.py) · [Templates](data/report_templates/)              | The generator keeps each report’s original opening page covering 2021–2025 and builds the remaining pages from the latest PZPM workbook.                                                       |
+| [Excel reader](src/pzpm.py) · [Table and chart formatting](src/presentation.py)               | Both editions read the same data. The analytical calculations and interpretations can be edited in either notebook.                                                                              |
 
-## Running locally
+## Running the project
 
-GitHub displays the notebook with its saved outputs. To recalculate the analysis, open a terminal in the extracted folder containing this README, using a Python 3.12 environment.
+[Open the English notebook on GitHub](registrations_EN.ipynb) to view the saved tables and charts
+
+### Rerunning the analysis
+
+Open a terminal in the repository root and run these commands in a Python 3.12 environment:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab registrations_EN.ipynb
 ```
 
-In JupyterLab, restart the kernel and run all cells. Section 2 saves the English monthly chart displayed above.
+### Generating the PDF reports
 
-To generate both PDF reports, install PyMuPDF and run the script from the repository root.
+After installing the project dependencies, run:
 
 ```bash
 python -m pip install pymupdf
 python raporty_PIA_PGD.py
 ```
 
-When the next PZPM workbook is available, place it in `data/` and rerun the script. The reports appear in `reports/` with the year and month in their filenames.
+To generate reports for the next month, add the new PZPM workbook to `data/` and rerun `python raporty_PIA_PGD.py`. The script saves both Polish-language reports in `reports/`, with the year and month in each filename.
