@@ -63,11 +63,11 @@ def summary_counts(frame):
     return month, ytd
 
 
-def read_months(directory):
+def read_months(directory, last_month=10):
     """Styczeń ma jeden ranking. W kolejnych raportach lewy blok to miesiąc, prawy to YTD."""
     directory = Path(directory)
     months, ytd, controls = {}, {}, {}
-    for month in range(1, 11):
+    for month in range(1, last_month + 1):
         path, = directory.glob(f"*_{month:02d}_2026.xlsx")
         with pd.ExcelFile(path) as book:
             cars = read_sheet(book, "cars")
@@ -83,23 +83,23 @@ def read_months(directory):
     return months, ytd, pd.DataFrame(controls).T.rename_axis("month")
 
 
-def october_detail(directory):
+def period_detail(directory, month):
     """Krajowe TOP50 marek, TOP20 modeli i rankingi obu rodzajów rejestrującego."""
-    path = Path(directory) / "PZPM_SOiSD_10_2026.xlsx"
+    path, = Path(directory).glob(f"*_{month:02d}_2026.xlsx")
     with pd.ExcelFile(path) as book:
         cars = read_sheet(book, "cars")
         makes, make_totals = ranking(cars, 10, 50, YTD)
         models, model_totals = ranking(cars, 75, 20, YTD)
-        october_models, _ = ranking(cars, 75, 20, MONTH)
+        monthly_models, _ = ranking(cars, 75, 20, MONTH)
         individual, ind_totals = ranking(read_sheet(book, "individual"), 12, 20, YTD)
         regon, reg_totals = ranking(read_sheet(book, "regon"), 12, 20, YTD)
         _, control = summary_counts(read_sheet(book, "summary"))
-    september_file, = Path(directory).glob("*_09_2026.xlsx")
-    with pd.ExcelFile(september_file) as book:
-        september_models, _ = ranking(read_sheet(book, "cars"), 75, 20, YTD)
+    previous_file, = Path(directory).glob(f"*_{month-1:02d}_2026.xlsx")
+    with pd.ExcelFile(previous_file) as book:
+        previous_models, _ = ranking(read_sheet(book, "cars"), 75, 20, YTD)
     # Październikowy nagłówek modeli nadal wspomina wrzesień.
-    common = models.index.intersection(september_models.index).intersection(october_models.index)
-    pd.testing.assert_frame_equal(september_models.loc[common] + october_models.loc[common],
+    common = models.index.intersection(previous_models.index).intersection(monthly_models.index)
+    pd.testing.assert_frame_equal(previous_models.loc[common] + monthly_models.loc[common],
                                   models.loc[common])
     pd.testing.assert_series_equal(make_totals.loc["market"], control, check_names=False)
     pd.testing.assert_series_equal(model_totals.loc["market"], control, check_names=False)
@@ -109,6 +109,10 @@ def october_detail(directory):
     }).T
     pd.testing.assert_series_equal(segment_totals.sum(), control, check_names=False)
     return makes, make_totals, models, individual, regon, segment_totals
+
+
+def october_detail(directory):
+    return period_detail(directory, 10)
 
 
 def annual_history(directory):

@@ -48,16 +48,21 @@ def chart_style():
 
 
 class ReportStyle:
-    def __init__(self, language):
+    def __init__(self, language, last_month=10):
         self.headers = HEADERS[language]
         self.polish = language == "pl"
         self.months = (["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź"]
                        if self.polish else
                        ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"])
+        if last_month == 11:
+            self.months.append("lis" if self.polish else "Nov")
         self.change_label = "Zmiana (szt.)" if self.polish else "Change (units)"
         self.footer = ("PZPM / CEP   ·   Polska   ·   styczeń–październik 2025 i 2026"
                        if self.polish else
                        "PZPM / CEP   ·   Poland   ·   January–October 2025 and 2026")
+
+        if last_month == 11:
+            self.footer = self.footer.replace("październik", "listopad").replace("October", "November")
 
     def name(self, key):
         pretty = MAKE_NAMES.get(key, str(key))
@@ -174,6 +179,6 @@ class ReportStyle:
             ax.plot(data.index, data[year], marker="o", linestyle=style, label=str(year),
                     color=color, linewidth=2.1, markersize=5,
                     markerfacecolor="white" if year == 2025 else color)
-        ax.set_xticks(range(1, 11), self.months)
+        ax.set_xticks(range(1, len(self.months) + 1), self.months)
         ax.legend(ncols=2, loc="upper left")
         ax.grid(axis="y")
